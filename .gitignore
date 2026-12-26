@@ -1,0 +1,21 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# 빌드 산출물
+build/
+.gradle/
+out/
+node_modules/
+dist/
+coverage/
+
+# IDE·OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# 로컬 DB 백업
+backup-*.sql

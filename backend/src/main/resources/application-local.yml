@@ -1,0 +1,4 @@
+# 로컬(docker compose 기본) 프로파일
+logging:
+  level:
+    dev.moonjong.crmledger: DEBUG

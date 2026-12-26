@@ -1,0 +1,11 @@
+# 계획서 9.3. Caddy가 Let's Encrypt 인증서를 자동 발급·갱신하고 HTTP→HTTPS로 리다이렉트한다.
+# DNS(crm A 레코드 → Elastic IP)가 먼저 서버를 가리켜야 발급된다.
+crm.moonjong.dev {
+    encode zstd gzip
+
+    # Swagger UI(/docs)와 OpenAPI JSON은 Spring Boot가 직접 낸다. frontend Nginx는 /api/만 프록시하므로 여기서 나눠 보낸다.
+    @apidocs path /docs /docs/* /swagger-ui/* /v3/api-docs /v3/api-docs/*
+    reverse_proxy @apidocs backend:8080
+
+    reverse_proxy frontend:80
+}

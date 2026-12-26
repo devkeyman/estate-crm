@@ -1,0 +1,27 @@
+{
+  "results": {
+    "common": {"totalCount": "2", "currentPage": "1", "countPerPage": "10", "errorCode": "0", "errorMessage": "정상"},
+    "juso": [
+      {
+        "roadAddr": "",
+        "jibunAddr": "서울특별시 중랑구 상봉동 83-8",
+        "zipNo": "",
+        "admCd": "1126010200",
+        "bdNm": "",
+        "bdKdcd": "0",
+        "siNm": "서울특별시", "sggNm": "중랑구", "emdNm": "상봉동", "liNm": "",
+        "mtYn": "0", "lnbrMnnm": "83", "lnbrSlno": "8"
+      },
+      {
+        "roadAddr": "",
+        "jibunAddr": "서울특별시 종로구 청운동 1",
+        "zipNo": "",
+        "admCd": "1111010100",
+        "bdNm": "",
+        "bdKdcd": "0",
+        "siNm": "서울특별시", "sggNm": "종로구", "emdNm": "청운동", "liNm": "",
+        "mtYn": "0", "lnbrMnnm": "1", "lnbrSlno": "0"
+      }
+    ]
+  }
+}

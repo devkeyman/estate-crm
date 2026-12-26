@@ -1,0 +1,6 @@
+# docker-compose.override.yml — 로컬 기본값 (docker compose up 시 자동으로 합쳐진다)
+# 호스트 포트 8000은 VWorld 서비스URL 등록값(http://localhost:8000)과 맞춘 것이다.
+services:
+  frontend:
+    ports:
+      - "8000:80"

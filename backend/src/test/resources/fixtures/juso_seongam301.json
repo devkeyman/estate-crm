@@ -1,0 +1,16 @@
+{
+  "results": {
+    "common": {"totalCount": "1", "currentPage": "1", "countPerPage": "10", "errorCode": "0", "errorMessage": "정상"},
+    "juso": [{
+      "roadAddr": "서울특별시 마포구 성암로 301 (상암동)",
+      "jibunAddr": "서울특별시 마포구 상암동 1595 한국지역정보개발원(KLID Tower)",
+      "zipNo": "03923",
+      "admCd": "1144012700",
+      "bdNm": "한국지역정보개발원(KLID Tower)",
+      "bdKdcd": "0",
+      "siNm": "서울특별시", "sggNm": "마포구", "emdNm": "상암동", "liNm": "",
+      "udrtYn": "0", "buldMnnm": "301", "buldSlno": "0",
+      "mtYn": "0", "lnbrMnnm": "1595", "lnbrSlno": "0", "emdNo": "03"
+    }]
+  }
+}

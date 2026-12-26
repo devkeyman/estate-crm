@@ -1,0 +1,22 @@
+{
+ "response": {
+  "result": {
+   "field": {
+    "regstrSeCode": "1",
+    "pnu": "1126010200100830008",
+    "lastUpdtDt": "2022-07-14",
+    "manageNo": "SYNTHETIC",
+    "ldCode": "1126010200",
+    "ldCodeNm": "서울특별시 중랑구 상봉동",
+    "mnnmSlno": "83-8",
+    "regstrSeCodeNm": "토지대장",
+    "cnflcAt": "1",
+    "cnflcAtNm": "포함",
+    "prposAreaDstrcCode": "UQA01X",
+    "prposAreaDstrcCodeNm": "도시지역",
+    "registDt": "2017-09-05"
+   },
+   "totalCount": "1"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+# docker-compose.prod.yml — 서버용
+# 실행: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# (override 파일은 -f를 명시하면 자동으로 합쳐지지 않으므로 서버에서는 8000 포트가 열리지 않는다)
+services:
+  db:
+    restart: unless-stopped
+  backend:
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+  frontend:
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+
+volumes:
+  caddy_data:
+  caddy_config:

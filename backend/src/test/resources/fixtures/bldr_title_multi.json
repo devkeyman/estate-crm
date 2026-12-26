@@ -1,0 +1,19 @@
+{
+  "response": {
+    "header": {"resultCode": "00", "resultMsg": "NORMAL SERVICE."},
+    "body": {
+      "items": {"item": [
+        {"bldNm": "합성단지", "dongNm": "101동", "platPlc": "서울특별시 마포구 상암동 1595번지",
+         "sigunguCd": "11440", "bjdongCd": "12700", "platGbCd": "0", "bun": "1595", "ji": "0000",
+         "mainPurpsCdNm": "공동주택", "totArea": "12345.6", "grndFlrCnt": "25", "ugrndFlrCnt": "3", "useAprDay": "20150630"},
+        {"bldNm": "합성단지", "dongNm": "102동", "platPlc": "서울특별시 마포구 상암동 1595번지",
+         "sigunguCd": "11440", "bjdongCd": "12700", "platGbCd": "0", "bun": "1595", "ji": "0000",
+         "mainPurpsCdNm": "공동주택", "totArea": "11000", "grndFlrCnt": "20", "ugrndFlrCnt": "3", "useAprDay": "20150630"},
+        {"bldNm": "다른필지", "dongNm": "1동", "platPlc": "서울특별시 마포구 상암동 1596번지",
+         "sigunguCd": "11440", "bjdongCd": "12700", "platGbCd": "0", "bun": "1596", "ji": "0000",
+         "mainPurpsCdNm": "근린생활시설", "totArea": "300", "grndFlrCnt": "2", "ugrndFlrCnt": "0", "useAprDay": "20000101"}
+      ]},
+      "numOfRows": 100, "pageNo": 1, "totalCount": 3
+    }
+  }
+}

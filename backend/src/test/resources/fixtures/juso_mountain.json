@@ -1,0 +1,15 @@
+{
+  "results": {
+    "common": {"totalCount": "1", "currentPage": "1", "countPerPage": "10", "errorCode": "0", "errorMessage": "정상"},
+    "juso": [{
+      "roadAddr": "",
+      "jibunAddr": "서울특별시 종로구 청운동 산 1",
+      "zipNo": "",
+      "admCd": "1111010100",
+      "bdNm": "",
+      "bdKdcd": "0",
+      "siNm": "서울특별시", "sggNm": "종로구", "emdNm": "청운동", "liNm": "",
+      "mtYn": "1", "lnbrMnnm": "1", "lnbrSlno": "12"
+    }]
+  }
+}

@@ -1,0 +1,23 @@
+# 테스트 전용. 외부 API base-url은 IntegrationTestBase가 WireMock 주소로 바꾼다(실제 업스트림 호출 금지).
+app:
+  admin-token: test-admin-token
+  http:
+    connect-timeout: 1s
+    read-timeout: 700ms
+  retry:
+    backoffs: 10ms,20ms
+  juso:
+    base-url: http://127.0.0.1:1
+    confm-key: test-juso-key
+  building-hub:
+    base-url: http://127.0.0.1:1
+    service-key: "test+key/=="
+  vworld:
+    base-url: http://127.0.0.1:1
+    api-key: test-vworld-key
+    domain: localhost
+  scheduling:
+    enabled: false
+logging:
+  level:
+    dev.moonjong.crmledger: INFO

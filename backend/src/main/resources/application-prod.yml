@@ -1,0 +1,7 @@
+# 서버(EC2) 프로파일. Caddy → Nginx → backend 순으로 프록시되므로 전달 헤더를 신뢰한다.
+server:
+  forward-headers-strategy: framework
+logging:
+  level:
+    root: INFO
+    dev.moonjong.crmledger: INFO

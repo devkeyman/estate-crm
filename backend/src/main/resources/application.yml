@@ -1,0 +1,82 @@
+spring:
+  application:
+    name: crm-ledger
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/crmledger}
+    username: ${SPRING_DATASOURCE_USERNAME:crmledger}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    hikari:
+      connection-timeout: 3000
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+  shutdown: graceful
+
+springdoc:
+  swagger-ui:
+    path: /docs
+  api-docs:
+    path: /v3/api-docs
+  paths-to-match: /api/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  version: 0.2.0
+  zone: Asia/Seoul
+  admin-token: ${ADMIN_TOKEN:}
+  http:
+    connect-timeout: 3s
+    read-timeout: ${HTTP_TIMEOUT_SECONDS:15}s
+    max-body-bytes: 2097152
+  cache:
+    ttl: ${CACHE_TTL_SECONDS:600}s
+    max-size: 1000
+  retry:
+    backoffs: 500ms,1500ms
+  juso:
+    base-url: https://business.juso.go.kr
+    confm-key: ${JUSO_CONFM_KEY:}
+  building-hub:
+    base-url: https://apis.data.go.kr/1613000/BldRgstHubService
+    service-key: ${DATA_GO_KR_API_KEY:}
+  vworld:
+    base-url: https://api.vworld.kr
+    api-key: ${VWORLD_API_KEY:}
+    domain: ${VWORLD_DOMAIN:localhost}
+  scheduling:
+    enabled: true
+  status:
+    probe-interval: 30m
+    probe-initial-delay: 1m
+    probe-address: 서울특별시 마포구 성암로 301
+    probe-pnu: "1126010200100830008"
+  batch:
+    cron: "0 0 7 * * *"
+
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"

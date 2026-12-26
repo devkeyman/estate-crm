@@ -1,0 +1,24 @@
+{
+  "response": {
+    "header": {"resultCode": "00", "resultMsg": "NORMAL SERVICE."},
+    "body": {
+      "items": {"item": {
+        "bldNm": "한국지역정보개발원(KLID Tower)",
+        "platPlc": "서울특별시 마포구 상암동 1595번지",
+        "newPlatPlc": "서울특별시 마포구 성암로 301 (상암동)",
+        "sigunguCd": "11440", "bjdongCd": "12700", "platGbCd": "0", "bun": "1595", "ji": "0000",
+        "dongNm": "",
+        "regstrGbCdNm": "일반", "regstrKindCdNm": "일반건축물",
+        "mainPurpsCdNm": "업무시설", "etcPurps": "업무시설",
+        "strctCdNm": "철골철근콘크리트구조", "roofCdNm": "(철근)콘크리트",
+        "platArea": "5000.5", "archArea": "2000", "totArea": 40000.25,
+        "bcRat": "40", "vlRat": "0", "vlRatEstmTotArea": "",
+        "grndFlrCnt": 20, "ugrndFlrCnt": "4", "heit": "80.5",
+        "hhldCnt": "0", "fmlyCnt": "", "hoCnt": "0",
+        "useAprDay": "20120830", "pmsDay": "20090101", "stcnsDay": "", "crtnDay": "20150000",
+        "rserthqkDsgnApplyYn": "1", "rserthqkAblty": ""
+      }},
+      "numOfRows": 100, "pageNo": 1, "totalCount": 1
+    }
+  }
+}
