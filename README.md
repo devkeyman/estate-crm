@@ -1,19 +1,21 @@
-# 공적장부 조회 PoC (위시켓 160247)
+# 부동산 CRM 공적장부 조회 (포트폴리오 프로젝트)
 
-주소 하나를 넣으면 공공데이터 실조회 응답으로 주소 → 법정동코드·지번·PNU 변환, 건축물대장(표제부·총괄표제부) 요약, 토지이용계획(용도지역·지구·구역) 목록을 보여 주는 데모다. 배포 주소는 `https://crm.moonjong.dev`(배포 전).
+주소 하나를 넣으면 공공데이터 실조회 응답으로 주소 → 법정동코드·지번·PNU 변환, 건축물대장(표제부·총괄표제부) 요약, 토지이용계획(용도지역·지구·구역) 목록을 보여 주는 포트폴리오 프로젝트다. 부동산 계약 CRM에 공적장부 조회·발급을 붙이려는 외주 공고의 요구사항에서 출발했다.
+
+배포 상태: 배포 보류. 비용이 드는 인프라는 아직 쓰지 않으며, 배포 절차와 설정 파일만 문서로 준비해 두었다. 지금은 로컬(`docker compose`)에서만 실행된다.
 
 - 백엔드: Java 21, Spring Boot 3.5, Spring Data JPA, PostgreSQL 16, Flyway, springdoc-openapi
 - 프론트엔드: Vue 3(`<script setup lang="ts">`), Vite, TypeScript, Vue Router, Tailwind CSS
-- 실행: Docker Compose(PostgreSQL + Spring Boot + Nginx), 서버는 EC2 + Caddy(HTTPS) + Vercel DNS
+- 실행: Docker Compose(PostgreSQL + Spring Boot + Nginx). 서버 배포 구성(EC2 + Caddy + Vercel DNS)은 준비만 했고 보류 중
 
 기준 문서는 비공개 작업계획서(2026-12-26 개편)다. 이 README와 `docs/`의 문서가 공개 범위의 설계·검증 기록이다. 응답 형태는 계획서 7장과 `docs/api-contract.md`를 따른다.
 
 ## 고지와 한계
 
 - 공공데이터포털·VWorld 무료 조회 API 응답이며 법적 효력이 있는 공식 발급본이 아니다.
-- 공적장부 4종 중 이번 데모가 실조회하는 것은 무료 공공 API 2종(건축물대장, 토지이용계획)이다. 등기부등본·지적도 등본은 CODEF/대행 연동 예정 슬롯으로만 표시하고 가짜 데이터는 넣지 않는다.
-- 매물 화면은 데모 데이터다. 클라이언트 CRM 본체가 아니다(공고상 CRM 본체 개발은 제외).
-- 백오피스에는 로그인이 없다. 쓰기 API 2개(배치 실행, API 즉시 점검)만 `ADMIN_TOKEN` 헤더로 보호하고 읽기 API는 데모 기간 공개다.
+- 공적장부 4종 중 이 프로젝트가 실조회하는 것은 무료 공공 API 2종(건축물대장, 토지이용계획)이다. 등기부등본·지적도 등본은 CODEF/대행 연동 예정 슬롯으로만 표시하고 가짜 데이터는 넣지 않는다.
+- 매물 화면은 예시 데이터다. CRM 본체는 이 프로젝트 범위 밖이다.
+- 백오피스에는 로그인이 없다. 쓰기 API 2개(배치 실행, API 즉시 점검)만 `ADMIN_TOKEN` 헤더로 보호하고 읽기 API는 공개다.
 
 ## 로컬 실행
 
@@ -95,9 +97,9 @@ cd frontend && npm run dev
 
 상태 코드: `OK` 200, `PARTIAL` 200, `NEED_SELECTION` 200, `NOT_FOUND` 404, `TARGET_MISMATCH` 409, `INVALID_INPUT` 400, `FORBIDDEN` 403, `CONFIG_ERROR` 503, `AUTH_ERROR` 502, `RATE_LIMITED` 429, `UPSTREAM_TIMEOUT` 504, `UPSTREAM_ERROR` 502, `INTERNAL_ERROR` 500.
 
-## 배포 (EC2 + Caddy + Vercel DNS)
+## 배포 (보류: EC2 + Caddy + Vercel DNS 절차만 준비)
 
-계획서 9.4 절차다. 설정 파일은 `docker-compose.prod.yml`, `deploy/Caddyfile`.
+현재 배포 보류 상태다. EC2·Elastic IP처럼 비용이 드는 리소스는 만들지 않았고, `crm.moonjong.dev`는 아직 열려 있지 않다. 아래는 배포하게 될 때 쓸 절차(계획서 9.4)이며, 설정 파일은 `docker-compose.prod.yml`, `deploy/Caddyfile`이다.
 
 1. EC2: `ap-northeast-2`, Ubuntu 24.04 LTS, 소형 인스턴스. Security Group 인바운드는 22(내 IP만), 80, 443. Elastic IP 연결.
 2. 서버에 Docker 설치:
