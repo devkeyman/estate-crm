@@ -6,7 +6,7 @@
 - 프론트엔드: Vue 3(`<script setup lang="ts">`), Vite, TypeScript, Vue Router, Tailwind CSS
 - 실행: Docker Compose(PostgreSQL + Spring Boot + Nginx), 서버는 EC2 + Caddy(HTTPS) + Vercel DNS
 
-기준 문서는 작업계획서(`SecondBrain/10_Projects/160247-부동산CRM-공적장부-PoC-작업계획서.md`, 2026-12-26 개편)다. 응답 형태는 계획서 7장과 `docs/api-contract.md`를 따른다.
+기준 문서는 비공개 작업계획서(2026-12-26 개편)다. 이 README와 `docs/`의 문서가 공개 범위의 설계·검증 기록이다. 응답 형태는 계획서 7장과 `docs/api-contract.md`를 따른다.
 
 ## 고지와 한계
 
@@ -170,3 +170,14 @@ docs/       api-contract.md, backend-notes.md, PoC-검증결과.md, hand-coding-
 ```
 
 Phase 2(손코딩 고도화) 확장 자리는 코드에 `Phase 2:` 주석으로만 표시했다. 기록은 `docs/hand-coding-log.md`.
+
+## 브랜치 정책
+
+| 브랜치 | 용도 |
+| --- | --- |
+| `main` | 배포·릴리스 기준(기본 브랜치) |
+| `develop` | 개발 통합 |
+| `feature/<주제>` | 작업 단위. `develop`에서 분기해 PR로 `develop`에 합친다 |
+
+- `main`과 `develop`은 보호 브랜치다. 직접 push·force push·삭제가 막혀 있고 PR로만 합친다(관리자 포함).
+- 릴리스는 `develop`에서 `main`으로 PR을 연다. 합친 feature 브랜치는 자동 삭제된다.
