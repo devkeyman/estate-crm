@@ -26,9 +26,7 @@ describe('공적장부 조회 화면', () => {
   it('셸: 제목·부제·푸터 고지', async () => {
     const w = await mountApp()
     expect(w.text()).toContain('공적장부 조회 PoC')
-    expect(w.text()).toContain(
-      '위시켓 160247 · 부동산 계약 CRM 공적장부 연동 프로토타입 · 새로고침',
-    )
+    expect(w.text()).toContain('부동산 CRM 공적장부 연동 · 포트폴리오 프로젝트')
     expect(w.get('[data-testid="disclaimer"]').text()).toBe(
       '공공데이터포털·VWorld 무료 조회 API 응답이며 법적 효력이 있는 공식 발급본이 아닙니다. 등기부등본·지적도 등본은 CODEF/대행 연동 예정입니다.',
     )

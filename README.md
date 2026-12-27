@@ -10,6 +10,42 @@
 
 기준 문서는 비공개 작업계획서(2026-12-26 개편)다. 이 README와 `docs/`의 문서가 공개 범위의 설계·검증 기록이다. 응답 형태는 계획서 7장과 `docs/api-contract.md`를 따른다.
 
+## 화면
+
+로컬 `docker compose` 스택에서 공공 API를 실제로 호출해 찍은 화면이다(2026-12-26, 가로 1280px).
+
+**조회 결과**: "서울특별시 마포구 성암로 301"을 조회한 화면. 조회 성공(OK) 배너 아래에 주소 확정(PNU `1144012700115950000`), 건축물대장(표제부 기준), 토지이용계획(대표 용도지역 일반상업지역) 카드가 나온다.
+
+![성암로 301 조회 결과 화면. 조회 성공 배너, 주소 확정, 건축물대장, 토지이용계획 카드](docs/screenshots/lookup-result.png)
+
+**후보 선택**: "테헤란로"처럼 후보가 여럿인 검색어는 후보 선택 필요(NEED_SELECTION) 배너와 주소 후보 10건을 보여 주고, 하나를 고르면 그 필지로 조회를 이어 간다.
+
+![테헤란로 검색 결과 화면. 후보 선택 필요 배너와 주소 후보 10건 카드](docs/screenshots/candidate-selection.png)
+
+**공식 발급본 슬롯과 원본 JSON**: 등기부등본과 지적도 등본은 연동 예정 슬롯(NOT_INTEGRATED)으로만 표시하고, 그 아래에 API별 원본 JSON 아코디언(닫힌 상태)이 있다.
+
+![공식 발급본 연동 예정 슬롯 2개와 닫힌 원본 JSON 아코디언 5개](docs/screenshots/official-docs-and-raw-json.png)
+
+**매물**: 매물 목록과 등록 폼. 목록에는 검증용 매물 1건(성암로 301)과 최근 조회 상태(OK)가 보인다.
+
+![매물 목록 화면. 검증용 매물 1건과 매물 등록 폼](docs/screenshots/properties.png)
+
+**백오피스 대시보드**: 오늘 조회 수와 상태별 건수, 최근 24시간 실패, 최근 배치, 외부 API 3종의 최근 점검 상태, 최근 실패 5건과 최근 수집 이력 10건을 한 화면에 보여 준다.
+
+![백오피스 대시보드 화면. 요약 카드, 외부 API 상태 카드 3개, 최근 실패와 최근 수집 이력 표](docs/screenshots/admin-dashboard.png)
+
+**백오피스 수집 이력**: 상태·source·기간·검색어 필터와, 조회마다 전체 상태, 건축물대장·토지이용계획 상태, 응답 시간을 보여 주는 이력 목록.
+
+![백오피스 수집 이력 목록 화면. 필터와 상태 배지가 붙은 이력 표](docs/screenshots/admin-lookups.png)
+
+**수집 이력 상세**: 성암로 301 조회 한 건의 확정 정보, 건축물대장 대조 결과, 토지이용계획, 외부 호출 로그(오퍼레이션별 HTTP 상태, 결과 코드, 건수, 응답 시간).
+
+![수집 이력 상세 화면. 확정 정보, 건축물대장 대조 결과, 토지이용계획, 외부 호출 로그 표](docs/screenshots/admin-lookup-detail.png)
+
+**API 상태**: 30분마다 외부 API 3종에 표본 호출을 보내 기록한 서비스별 상태 카드와 최근 24시간 스냅샷 표. 즉시 점검은 관리자 토큰이 있어야 실행된다.
+
+![API 상태 화면. 비어 있는 관리자 토큰 입력칸, 서비스 3종 상태 카드, 최근 24시간 스냅샷 표](docs/screenshots/admin-api-status.png)
+
 ## 고지와 한계
 
 - 공공데이터포털·VWorld 무료 조회 API 응답이며 법적 효력이 있는 공식 발급본이 아니다.
@@ -168,7 +204,7 @@ docker compose exec db pg_dump -U crmledger crmledger > backup-$(date -I).sql
 backend/    Spring Boot (dev.moonjong.crmledger: config, common, address, building, landuse, lookup, property, history, status, batch)
 frontend/   Vue 3 SPA (프론트오피스 /, /properties / 백오피스 /admin/*), nginx/default.conf
 deploy/     Caddyfile
-docs/       api-contract.md, backend-notes.md, PoC-검증결과.md, hand-coding-log.md(Phase 2 양식)
+docs/       api-contract.md, backend-notes.md, PoC-검증결과.md, hand-coding-log.md(Phase 2 양식), screenshots/(README 화면)
 ```
 
 Phase 2(손코딩 고도화) 확장 자리는 코드에 `Phase 2:` 주석으로만 표시했다. 기록은 `docs/hand-coding-log.md`.

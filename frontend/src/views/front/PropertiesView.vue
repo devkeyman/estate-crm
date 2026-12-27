@@ -80,7 +80,7 @@ onMounted(load)
     <PageTitle
       area="프론트오피스"
       title="매물"
-      description="데모용 매물 데이터입니다. 클라이언트 CRM 본체가 아니며, 매물 상세에서 공적장부를 조회할 수 있습니다."
+      description="데모용 매물 데이터입니다. CRM 본체가 아니며, 매물 상세에서 공적장부를 조회할 수 있습니다."
     />
 
     <div class="grid gap-6 lg:grid-cols-[1fr_22rem]">
