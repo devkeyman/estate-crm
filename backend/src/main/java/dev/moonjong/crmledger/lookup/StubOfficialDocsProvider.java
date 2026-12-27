@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 public class StubOfficialDocsProvider implements OfficialDocsProvider {
 
     static final OfficialDocument REGISTRY = new OfficialDocument(
-            "등기부등본", false, "CODEF (클라이언트 현재 사용 중)", "NOT_INTEGRATED",
+            "등기부등본", false, "CODEF", "NOT_INTEGRATED",
             "이 PoC에서는 조회하지 않습니다. 운영 단계에서 CODEF 발급 API로 연동할 예정입니다.");
 
     static final OfficialDocument CADASTRAL_MAP = new OfficialDocument(

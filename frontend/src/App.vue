@@ -54,9 +54,7 @@ const linkClass = (item: NavItem) =>
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <RouterLink to="/" class="min-w-0">
           <p class="text-lg font-bold tracking-tight text-slate-900">공적장부 조회 PoC</p>
-          <p class="text-xs text-slate-500">
-            위시켓 160247 · 부동산 계약 CRM 공적장부 연동 프로토타입 · 새로고침
-          </p>
+          <p class="text-xs text-slate-500">부동산 CRM 공적장부 연동 · 포트폴리오 프로젝트</p>
         </RouterLink>
         <button
           type="button"
@@ -121,8 +119,8 @@ const linkClass = (item: NavItem) =>
       <div class="mx-auto max-w-6xl space-y-1 px-4 py-4 text-xs text-slate-500">
         <p data-testid="disclaimer">{{ DISCLAIMER }}</p>
         <p>
-          매물 화면은 데모용 데이터이며 클라이언트 CRM 본체가 아닙니다. 백오피스는 데모 단계라
-          로그인이 없습니다.
+          매물 화면은 데모용 데이터이며 CRM 본체가 아닙니다. 백오피스는 데모 단계라 로그인이
+          없습니다.
         </p>
       </div>
     </footer>
